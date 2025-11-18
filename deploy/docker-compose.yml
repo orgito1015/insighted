@@ -1,0 +1,44 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: insighted
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: admin123
+    ports: ["9000:9000","9001:9001"]
+    volumes: [minio:/data]
+
+  ingestion:
+    build: ../ingestion
+    env_file: .env
+    depends_on: [postgres, minio]
+    ports: ["8080:8080"]
+
+  ml:
+    build: ../ml
+    env_file: .env
+    depends_on: [postgres]
+    ports: ["8000:8000"]
+
+  superset:
+    image: apache/superset:latest
+    depends_on: [postgres]
+    environment:
+      SUPERSET_SECRET_KEY: change-me
+    ports: ["8088:8088"]
+
+volumes:
+  pgdata: {}
+  minio: {}

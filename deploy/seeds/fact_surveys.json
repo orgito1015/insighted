@@ -1,0 +1,42 @@
+[
+  {
+    "school_id": "SCH-001",
+    "date": "2025-05-01",
+    "respondent_type": "teacher",
+    "topic": "teacher_support",
+    "score": 4.3,
+    "n": 30
+  },
+  {
+    "school_id": "SCH-001",
+    "date": "2025-05-01",
+    "respondent_type": "parent",
+    "topic": "school_climate",
+    "score": 4.0,
+    "n": 50
+  },
+  {
+    "school_id": "SCH-001",
+    "date": "2025-06-01",
+    "respondent_type": "teacher",
+    "topic": "teacher_support",
+    "score": 4.1,
+    "n": 28
+  },
+  {
+    "school_id": "SCH-002",
+    "date": "2025-05-01",
+    "respondent_type": "teacher",
+    "topic": "teacher_support",
+    "score": 3.7,
+    "n": 22
+  },
+  {
+    "school_id": "SCH-002",
+    "date": "2025-06-01",
+    "respondent_type": "parent",
+    "topic": "school_climate",
+    "score": 3.6,
+    "n": 36
+  }
+]
